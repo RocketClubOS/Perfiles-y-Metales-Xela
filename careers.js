@@ -1,6 +1,9 @@
 const form = document.querySelector('#applicationForm');
 const status = document.querySelector('#formStatus');
 const API_URL = 'https://perfiles-y-metales-xela-backend.onrender.com/api/recruitment/applications';
+const mobileMenuButton = document.querySelector('.mobile-menu-btn');
+const mobileDropdown = document.querySelector('#mobileDropdown');
+mobileMenuButton?.addEventListener('click', () => mobileDropdown?.classList.toggle('is-open'));
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
