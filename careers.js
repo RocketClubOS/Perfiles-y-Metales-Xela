@@ -24,15 +24,23 @@ screeningQuestions.forEach(([name, question, options]) => {
   label.append(select); screening.append(label);
 });
 form.querySelector('.consent').before(screening);
+const resumeInput = form.elements.resume;
+resumeInput.addEventListener('change', () => {
+  const file = resumeInput.files[0];
+  resumeInput.setCustomValidity(file && (
+    file.size > 5 * 1024 * 1024 ||
+    !/\.(pdf|doc|docx)$/i.test(file.name)
+  ) ? 'Adjunta un archivo PDF, DOC o DOCX de máximo 5 MB.' : '');
+});
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true; status.textContent = 'Enviando solicitud…';
-  const payload = Object.fromEntries(new FormData(form));
-  payload.privacy_accepted = form.elements.privacy_accepted.checked;
+  const payload = new FormData(form);
+  payload.set('privacy_accepted', String(form.elements.privacy_accepted.checked));
   try {
-    const response = await fetch(API_URL, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+    const response = await fetch(API_URL, { method: 'POST', body: payload });
     const data = await response.json();
     if (!response.ok) throw new Error(data.message || 'No fue posible enviar la solicitud.');
     form.reset(); status.textContent = 'Recibimos tu solicitud. Gracias por querer formar parte del equipo.';

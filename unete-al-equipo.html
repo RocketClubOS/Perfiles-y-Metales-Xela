@@ -52,7 +52,7 @@
       </article>
     </section>
     <section class="application" id="application"><div class="application-copy"><p class="eyebrow">Postúlate</p><h2>Cuéntanos sobre ti</h2><p>No necesitas esperar a que aparezca una vacante. Conservaremos tu información para oportunidades que coincidan con tu perfil.</p></div>
-      <form id="applicationForm" novalidate>
+      <form id="applicationForm" enctype="multipart/form-data" novalidate>
         <label>Nombre completo<input name="full_name" required maxlength="120" autocomplete="name"></label><div class="two-columns">
         <label>Teléfono<input name="phone" required maxlength="30" autocomplete="tel"></label>
         <label>Correo electrónico<input name="email" type="email" required maxlength="254" autocomplete="email"></label></div><div class="two-columns">
@@ -67,6 +67,9 @@
             <option>Q3,500</option>
             <option>Q4,500</option>
           </select>
+        </label>
+        <label>Currículum o CV (opcional, PDF, DOC o DOCX; máximo 5 MB)
+          <input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-max-size="5242880">
         </label>
         <label>Experiencia<textarea name="experience" maxlength="2000" rows="4" placeholder="Cuéntanos brevemente sobre tu experiencia."></textarea></label>
         <label>Mensaje<textarea name="message" maxlength="2000" rows="4"></textarea></label>
