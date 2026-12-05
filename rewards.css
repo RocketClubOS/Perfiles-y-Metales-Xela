@@ -1159,3 +1159,9 @@ main,
         font-size: 22px;
     }
 }
+
+.pin-help {
+    margin: 10px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}

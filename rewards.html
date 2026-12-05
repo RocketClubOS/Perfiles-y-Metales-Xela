@@ -125,6 +125,11 @@
                     </select>
                 </label>
 
+                <label>
+                    Creá tu PIN de 4 números (lo vas a usar para ver tu saldo)
+                    <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="new-password" title="4 números" required>
+                </label>
+
                 <button type="submit">Afiliarme Gratis</button>
                 <div class="form-message" id="clubSuccess" aria-live="polite"></div>
             </form>
@@ -174,7 +179,13 @@
                     <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
                 </label>
 
+                <label>
+                    Tu PIN de 4 números
+                    <input name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="current-password" title="4 números" required>
+                </label>
+
                 <button type="submit">Consultar Saldo</button>
+                <p class="pin-help">¿No tenés PIN o se bloqueó? Pasá por la tienda y lo creamos.</p>
                 <div class="saldo-result" id="saldoResult" aria-live="polite"></div>
             </form>
         </section>
@@ -333,6 +344,7 @@
                     email: formData.get("email") || "",
                     ciudad: formData.get("ciudad") || "",
                     tipo_cliente: formData.get("tipo_cliente") || "",
+                    pin: formData.get("pin") || "",
                     source: "rewards.html",
                 };
 
@@ -355,6 +367,7 @@
                         return;
                     }
 
+                    clubForm.querySelector('input[name="pin"]').value = "";
                     setMessage(clubMessage, data.message);
 
                     if (welcomePanel) {
@@ -388,6 +401,7 @@
 
                 const formData = new FormData(saldoForm);
                 const telefono = String(formData.get("telefono") || "").trim();
+                const pin = String(formData.get("pin") || "").trim();
                 const submitButton = saldoForm.querySelector('button[type="submit"]');
 
                 if (!telefono) {
@@ -420,7 +434,7 @@
                         {
                             method: "POST",
                             headers: {"Content-Type": "application/json"},
-                            body: JSON.stringify({telefono}),
+                            body: JSON.stringify({telefono, pin}),
                         }
                     ));
                     const balance = Number(data.saldo || 0);
@@ -455,6 +469,8 @@
                     );
                 } finally {
                     saldoCard?.removeAttribute("aria-busy");
+                    const pinInput = saldoForm.querySelector('input[name="pin"]');
+                    if (pinInput) pinInput.value = "";
                     if (submitButton) submitButton.disabled = false;
                 }
             });
