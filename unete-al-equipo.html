@@ -1,82 +1,118 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Únete al equipo | Perfiles y Metales Xela</title>
-  <meta name="description" content="Conoce oportunidades de trabajo en Perfiles y Metales Xela y envía tu solicitud para formar parte de nuestro equipo.">
+  <meta name="description" content="Postúlate para trabajar en Perfiles y Metales Xela. Conoce el horario, los requisitos y envía tu perfil para futuras oportunidades.">
+  <link rel="canonical" href="https://rocketclubos.github.io/Perfiles-y-Metales-Xela/unete-al-equipo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Únete al equipo | Perfiles y Metales Xela">
+  <meta property="og:description" content="Conoce cómo es trabajar en Perfiles y Metales Xela y comparte tu perfil con nuestro equipo.">
+  <meta property="og:url" content="https://rocketclubos.github.io/Perfiles-y-Metales-Xela/unete-al-equipo.html">
+  <link rel="icon" type="image/png" href="images/bobby.png">
   <link rel="stylesheet" href="products.css">
   <link rel="stylesheet" href="careers.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="careers-body">
-  <header class="products-header">
-    <div class="products-logo"><h1>PERFILES Y METALES <span>XELA</span></h1></div>
+  <header class="products-header careers-header">
+    <a class="products-logo careers-logo" href="index.html" aria-label="Perfiles y Metales Xela, inicio"><span>PERFILES Y METALES <b>XELA</b></span></a>
     <nav class="products-menu" aria-label="Navegación principal">
-      <a href="index.html">Inicio</a><a href="productos.html">Productos</a><a href="blog/blog.html">Blog</a><a href="encuesta.html">Encuesta</a><a href="rewards.html">Recompensas</a><a class="active careers-nav-link" href="unete-al-equipo.html">Empleo</a>
+      <a href="index.html">Inicio</a><a href="productos.html">Productos</a><a href="blog/blog.html">Blog</a><a href="encuesta.html">Encuesta</a><a href="rewards.html">Recompensas</a><a class="active careers-nav-link" href="unete-al-equipo.html" aria-current="page">Empleo</a>
     </nav>
-    <button class="mobile-menu-btn" type="button" aria-label="Abrir menu">&#9776;</button>
-    <nav class="mobile-dropdown" id="mobileDropdown">
-      <a href="mobile.html">Inicio</a><a href="productos.html">Productos</a><a href="blog/blog.html">Blog</a><a href="encuesta.html">Encuesta</a><a href="rewards.html">Recompensas</a><a href="unete-al-equipo.html">Únete al equipo</a><a href="https://wa.me/50248649231" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button class="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-controls="mobileDropdown" aria-expanded="false">&#9776;</button>
+    <nav class="mobile-dropdown" id="mobileDropdown" aria-label="Menú móvil">
+      <a href="mobile.html">Inicio</a><a href="productos.html">Productos</a><a href="blog/blog.html">Blog</a><a href="encuesta.html">Encuesta</a><a href="rewards.html">Recompensas</a><a href="unete-al-equipo.html" aria-current="page">Únete al equipo</a><a href="https://wa.me/50248649231" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </nav>
     <a href="https://wa.me/50248649231" class="products-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </header>
+
   <main>
-    <section class="careers-hero"><p class="eyebrow">Oportunidades en Xela</p><h1>Únete al <span>equipo</span></h1><p>Buscamos personas responsables, comprometidas y con deseos de aprender para crecer junto a Perfiles y Metales Xela.</p><a class="button" href="#application">Quiero aplicar</a></section>
-    <section class="intro" aria-labelledby="job-info">
-      <div><p class="eyebrow">Trabajar en Xela</p><h2 id="job-info">Antes de postularte</h2></div>
-      <p>Conoce el horario del equipo y cómo atendemos a quienes llegan a comprar perfiles, tubos y láminas.</p>
+    <section class="careers-hero" aria-labelledby="hero-title">
+      <div class="careers-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Oportunidades en Xela</p>
+        <h1 id="hero-title">Crece con un equipo que <span>construye</span></h1>
+        <p class="hero-description">Buscamos personas responsables, amables y con ganas de aprender. Comparte tu perfil y conversemos sobre futuras oportunidades en Perfiles y Metales Xela.</p>
+        <div class="hero-actions"><button class="careers-button" id="startApplication" data-start-application type="button" aria-controls="applicationForm">Quiero aplicar</button><a class="hero-secondary" href="#work">Conoce el puesto</a></div>
+      </div>
+      <aside class="hero-note" aria-label="Lo que buscamos en nuestro equipo">
+        <div class="hero-note-top"><span class="eyebrow">Nuestro día a día</span></div>
+        <p>Atender con claridad. Aprender cada producto. Cumplir lo que prometemos.</p>
+        <div class="hero-note-rule"><span></span><span></span><span></span></div>
+        <small>Un buen servicio empieza por escuchar.</small>
+      </aside>
+      <div class="hero-index" aria-hidden="true">XELA · EQUIPO · 01</div>
     </section>
-    <section class="profile" aria-labelledby="job-info">
-      <article>
-        <h3>Horario de trabajo</h3>
-        <dl class="work-hours">
-          <dt>Lunes a viernes</dt><dd>8:00 a. m. a 5:00 p. m.</dd>
-          <dt>Sábado</dt><dd>8:00 a. m. a 1:00 p. m.</dd>
-          <dt>Domingo</dt><dd>Cerrado</dd>
-        </dl>
-      </article>
-      <article>
-        <h3>Requisitos</h3>
-        <ul>
-          <li>Disponibilidad para el horario indicado.</li>
-          <li>Puntualidad y trato respetuoso con clientes y compañeros.</li>
-          <li>Disposición para aprender las medidas, calibres y usos de los productos.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Responsabilidades de atención al cliente</h3>
-        <ul>
-          <li>Escuchar al cliente y confirmar qué material, medida y cantidad necesita.</li>
-          <li>Verificar precios y existencias antes de ofrecer un producto.</li>
-          <li>Dar seguimiento a las consultas y pedir apoyo al equipo cuando una duda lo requiera.</li>
-        </ul>
-      </article>
+
+    <section class="careers-facts" aria-label="Horario laboral">
+      <div class="fact-intro"><span>Horario de trabajo</span></div>
+      <p><strong>Lunes a viernes</strong><span>8:00 a. m. – 5:00 p. m.</span></p>
+      <p><strong>Sábado</strong><span>8:00 a. m. – 1:00 p. m.</span></p>
+      <p><strong>Domingo</strong><span>Cerrado</span></p>
     </section>
-    <section class="application" id="application"><div class="application-copy"><p class="eyebrow">Postúlate</p><h2>Cuéntanos sobre ti</h2><p>No necesitas esperar a que aparezca una vacante. Conservaremos tu información para oportunidades que coincidan con tu perfil.</p></div>
-      <form id="applicationForm" enctype="multipart/form-data" novalidate>
-        <label>Nombre completo<input name="full_name" required maxlength="120" autocomplete="name"></label><div class="two-columns">
-        <label>Teléfono<input name="phone" required maxlength="30" autocomplete="tel"></label>
-        <label>Correo electrónico<input name="email" type="email" required maxlength="254" autocomplete="email"></label></div><div class="two-columns">
-        <label>Puesto de interés<input name="position" required maxlength="120"></label>
-        <label>Ubicación<input name="location" maxlength="100" placeholder="Municipio o zona"></label></div>
-        <label>Disponibilidad<select name="availability"><option value="">Selecciona una opción</option><option>Tiempo completo</option><option>Medio tiempo</option><option>Por turnos</option><option>Flexible</option></select></label>
-        <label>¿Cuál es tu expectativa salarial mensual?
-          <select name="salary_expectation" required>
-            <option value="">Selecciona un monto</option>
-            <option>Q2,500</option>
-            <option>Q3,000</option>
-            <option>Q3,500</option>
-            <option>Q4,500</option>
-          </select>
-        </label>
-        <label>Currículum o CV (opcional, PDF, DOC o DOCX; máximo 5 MB)
-          <input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-max-size="5242880">
-        </label>
-        <label>Experiencia<textarea name="experience" maxlength="2000" rows="4" placeholder="Cuéntanos brevemente sobre tu experiencia."></textarea></label>
-        <label>Mensaje<textarea name="message" maxlength="2000" rows="4"></textarea></label>
-        <label class="consent"><input name="privacy_accepted" type="checkbox" required> Acepto que Perfiles y Metales Xela use mis datos para evaluar mi solicitud de empleo y contactarme sobre oportunidades laborales.</label><button class="button" type="submit">Enviar mi solicitud</button><p class="form-status" id="formStatus" role="status" aria-live="polite"></p></form>
+
+    <section class="careers-work" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Lo que importa en el puesto</p><h2 id="work-title">Un equipo se construye <span>entre todos.</span></h2></div>
+        <p>Queremos que sepas qué esperamos y qué encontrarás desde el primer día.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card"><span class="work-number">01</span><h3>Atención al cliente</h3><p>Escuchar, confirmar medidas y cantidades, y ayudar a cada persona a encontrar el material que busca.</p></article>
+        <article class="work-card"><span class="work-number">02</span><h3>Aprendizaje continuo</h3><p>Conocer perfiles, tubos, láminas, calibres y sus usos para orientar con información clara.</p></article>
+        <article class="work-card"><span class="work-number">03</span><h3>Responsabilidad y equipo</h3><p>Ser puntual, verificar existencias y precios, cumplir los acuerdos y pedir apoyo cuando haga falta.</p></article>
+      </div>
+      <p class="work-note">Valoramos la disposición para aprender y el trato respetuoso con clientes y compañeros.</p>
+    </section>
+
+    <section class="careers-application is-closed" id="application" aria-labelledby="application-title">
+      <div class="application-aside">
+        <p class="eyebrow">Postulaciones</p>
+        <h2 id="application-title">Cuéntanos <span>sobre ti.</span></h2>
+        <p>Queremos conocer tu experiencia, disponibilidad y ganas de aprender para considerarte en futuras oportunidades.</p>
+        <button class="careers-button application-start-button" data-start-application type="button" aria-controls="applicationForm">Iniciar postulación</button>
+      </div>
+      <div class="application-form-wrap" id="applicationFormWrap" hidden>
+        <form id="applicationForm" enctype="multipart/form-data" novalidate hidden>
+          <div class="form-heading"><div><p class="eyebrow">Solicitud de empleo</p><h3 id="stepTitle">Datos básicos</h3></div><span class="required-note">* Campos obligatorios</span></div>
+          <ol class="step-progress" aria-label="Progreso de la solicitud">
+            <li class="is-active" data-step-indicator="1" aria-current="step"><span>1</span><b>Contacto</b></li>
+            <li data-step-indicator="2"><span>2</span><b>Puesto y experiencia</b></li>
+            <li data-step-indicator="3"><span>3</span><b>Entrevista</b></li>
+          </ol>
+          <div class="step-panel" data-form-step="1" aria-labelledby="stepTitle">
+            <p class="step-description">Empecemos con la información para poder contactarte.</p>
+            <div class="form-grid">
+              <label>Nombre completo <span class="required-star">*</span><input name="full_name" required maxlength="120" autocomplete="name" placeholder="Tu nombre y apellido"></label>
+              <label>Teléfono <span class="required-star">*</span><input name="phone" required maxlength="30" autocomplete="tel" inputmode="tel" placeholder="Número de contacto"></label>
+              <label class="form-wide">Correo electrónico <span class="required-star">*</span><input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="nombre@correo.com"></label>
+            </div>
+          </div>
+          <div class="step-panel" data-form-step="2" aria-labelledby="stepTitle" hidden>
+            <p class="step-description">Cuéntanos qué oportunidad buscas y qué experiencia traes.</p>
+            <div class="form-grid">
+              <label>Puesto de interés <span class="required-star">*</span><input name="position" required maxlength="120" placeholder="¿En qué área te gustaría trabajar?"></label>
+              <label>Ubicación<input name="location" maxlength="100" autocomplete="address-level2" placeholder="Municipio o zona"></label>
+              <label>Disponibilidad<select name="availability"><option value="">Selecciona una opción</option><option>Tiempo completo</option><option>Medio tiempo</option><option>Por turnos</option><option>Flexible</option></select></label>
+              <label>Expectativa salarial mensual <span class="required-star">*</span><select name="salary_expectation" required><option value="">Selecciona un monto</option><option>Q2,500</option><option>Q3,000</option><option>Q3,500</option><option>Q4,500</option></select></label>
+              <label class="form-wide resume-field">Currículum o CV <span class="optional-tag">Opcional</span><span class="resume-control"><input name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" data-max-size="5242880" aria-describedby="resumeHelp"><span class="resume-help" id="resumeHelp">PDF, DOC o DOCX · máximo 5 MB</span></span></label>
+              <label class="form-wide">Experiencia<textarea name="experience" maxlength="2000" rows="3" placeholder="Cuéntanos brevemente sobre trabajos, tareas o aprendizajes relacionados."></textarea></label>
+              <label class="form-wide">Mensaje para el equipo<textarea name="message" maxlength="2000" rows="3" placeholder="¿Qué te gustaría que supiéramos de ti?"></textarea></label>
+            </div>
+          </div>
+          <div class="step-panel" data-form-step="3" aria-labelledby="stepTitle" hidden>
+            <p class="step-description">La entrevista es breve y nos ayuda a conocer cómo abordarías situaciones del trabajo.</p>
+            <div class="screening-wrap" id="screeningHost"></div>
+            <label class="consent" id="consentRow" hidden><input name="privacy_accepted" type="checkbox" required><span>Acepto que Perfiles y Metales Xela use mis datos para evaluar mi solicitud y contactarme sobre oportunidades laborales. <b>*</b></span></label>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <div class="step-actions"><button class="back-button" id="backStep" type="button" hidden>Regresar</button><button class="careers-button next-button" id="nextStep" type="button">Continuar</button><button class="careers-button submit-button" id="submitApplication" type="submit" hidden>Enviar solicitud</button></div>
+        </form>
+        <div class="application-success" id="applicationSuccess" role="status" hidden><p class="eyebrow">Solicitud recibida</p><h3>Gracias por postularte.</h3><p>Recibimos tu información. Gracias por querer formar parte del equipo.</p></div>
+      </div>
     </section>
   </main>
-  <footer><p>© Perfiles y Metales Xela · <a href="index.html">Volver al inicio</a></p></footer>
-  <script src="careers.js?v=2"></script>
+  <footer class="careers-footer"><a class="footer-brand" href="index.html">PERFILES Y METALES <b>XELA</b></a><p>¿Tienes dudas? <a href="https://wa.me/50248649231" target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a></p><small>© Perfiles y Metales Xela</small></footer>
+  <script src="careers.js?v=3"></script>
 </body>
 </html>
