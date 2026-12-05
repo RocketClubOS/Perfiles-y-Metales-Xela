@@ -66,13 +66,70 @@ startApplicationButtons.forEach((button) => button.addEventListener('click', () 
 }));
 
 const screeningQuestions = [
-  ['screening_customer_service', 'Un cliente no sabe qué material necesita. ¿Cómo lo ayudarías?', ['Escucharía sus necesidades y buscaría orientación para ofrecerle una opción adecuada.', 'Le mostraría algunos productos y le pediría que eligiera.', 'Le diría que revise el catálogo por su cuenta.']],
-  ['screening_problem_solving', 'Si no conoces la respuesta sobre un producto, ¿qué harías?', ['Lo confirmaría con una persona responsable antes de responder.', 'Daría una respuesta aproximada para avanzar rápido.', 'Evitaría atender la consulta.']],
-  ['screening_responsibility', '¿Qué significa para ti dar una buena atención?', ['Cumplir lo prometido, ser claro y tratar a cada persona con respeto.', 'Atender rápido aunque falten algunos detalles.', 'Resolver solo lo estrictamente necesario.']],
-  ['screening_learning', 'Cuéntanos cómo reaccionas cuando necesitas aprender algo nuevo.', ['Pregunto, practico y busco mejorar hasta dominarlo.', 'Espero a que alguien me explique todo.', 'Prefiero evitar tareas que todavía no conozco.']],
-  ['screening_organization', 'Si recibes varias tareas al mismo tiempo, ¿cómo las organizas?', ['Priorizo, confirmo tiempos y avanzo de forma ordenada.', 'Empiezo por la más fácil sin revisar prioridades.', 'Hago varias a la vez sin un orden definido.']],
-  ['screening_teamwork', '¿Qué haces cuando surge una diferencia con un compañero?', ['Converso con respeto y busco una solución que ayude al equipo.', 'Dejo que la situación se resuelva sola.', 'Continúo trabajando sin comunicarlo.']],
+  {
+    name: 'screening_customer_service',
+    question: 'Una persona quiere comprar tubo, pero no sabe qué medida necesita. ¿Qué harías para orientarla?',
+    options: [
+      { text: 'Le preguntaría para qué lo usará y qué medidas tiene; después compararíamos las opciones adecuadas.', score: 2 },
+      { text: 'Le explicaría cuáles son las medidas más comunes y le preguntaría qué está construyendo.', score: 1 },
+      { text: 'Le preguntaría qué medida ha usado antes y le mostraría una opción parecida.', score: 0 },
+    ],
+  },
+  {
+    name: 'screening_problem_solving',
+    question: 'Un cliente pregunta por un calibre y no estás seguro del dato. ¿Cómo seguirías?',
+    options: [
+      { text: 'Le compartiría lo que recuerdo y le aclararía que voy a confirmar el dato antes de cerrar la venta.', score: 1 },
+      { text: 'Le diría que voy a verificarlo en la información del producto o con un compañero, y luego volvería con la respuesta.', score: 2 },
+      { text: 'Le pediría a un compañero que continúe la atención para evitar darle información equivocada.', score: 1 },
+    ],
+  },
+  {
+    name: 'screening_responsibility',
+    question: 'Mientras preparas un pedido, notas que una medida quizá no coincide con lo que pidió el cliente. ¿Qué harías?',
+    options: [
+      { text: 'Detendría la preparación y revisaría la medida con el cliente antes de continuar.', score: 2 },
+      { text: 'Le explicaría la diferencia y confirmaría si el producto todavía le sirve.', score: 1 },
+      { text: 'Continuaría con el pedido y le pediría que revise la medida al recibirlo.', score: 0 },
+    ],
+  },
+  {
+    name: 'screening_learning',
+    question: 'Al comenzar, tendrás que aprender medidas y usos de varios productos. ¿Cómo te organizarías para aprenderlos?',
+    options: [
+      { text: 'Tomaría notas y practicaría cómo explicar cada producto; si tengo dudas, las confirmaría.', score: 2 },
+      { text: 'Empezaría por los productos más solicitados y ampliaría lo que sé con la práctica.', score: 1 },
+      { text: 'Consultaría con un compañero cuando me pregunten algo que todavía no recuerdo.', score: 1 },
+    ],
+  },
+  {
+    name: 'screening_organization',
+    question: 'Hay clientes esperando, una consulta pendiente y una tarea de inventario. ¿Cómo decidirías qué hacer primero?',
+    options: [
+      { text: 'Identificaría qué necesita atención inmediata, avisaría a quienes esperan y coordinaría apoyo si se puede.', score: 2 },
+      { text: 'Terminaría la tarea que ya empecé y luego atendería las demás en el orden pendiente.', score: 1 },
+      { text: 'Resolvería primero la consulta más rápida y después revisaría lo que falta.', score: 0 },
+    ],
+  },
+  {
+    name: 'screening_teamwork',
+    question: 'Tú y un compañero tienen distintas ideas sobre qué producto corresponde a un pedido. ¿Cómo lo resolverían?',
+    options: [
+      { text: 'Compararía la solicitud con la información del producto y conversaría con mi compañero para acordar una respuesta.', score: 2 },
+      { text: 'Le explicaría mi duda y pediría apoyo a la persona responsable si seguimos sin estar seguros.', score: 1 },
+      { text: 'Dejaría que mi compañero decida si conoce mejor ese producto y confirmaría la respuesta con el cliente.', score: 1 },
+    ],
+  },
 ];
+
+function shuffledOptions(options) {
+  const shuffled = [...options];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
 
 function mountInterview() {
   const host = document.querySelector('#screeningHost');
@@ -82,7 +139,7 @@ function mountInterview() {
   section.setAttribute('aria-labelledby', 'screening-title');
   section.innerHTML = '<h3 id="screening-title">Una breve entrevista</h3><p class="screening-intro">Elige la respuesta que mejor refleje cómo actuarías.</p><div class="interview-counter" id="interviewCounter" aria-live="polite"></div><div class="interview-progress" role="progressbar" aria-label="Progreso de la entrevista" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"><span id="interviewProgressBar"></span></div><div class="screening-questions" id="interviewQuestions"></div>';
   const questionsHost = section.querySelector('#interviewQuestions');
-  screeningQuestions.forEach(([name, question, options], questionIndex) => {
+  screeningQuestions.forEach(({ name, question, options }, questionIndex) => {
     const panel = document.createElement('div');
     panel.className = 'interview-question';
     panel.dataset.interviewQuestion = String(questionIndex);
@@ -91,16 +148,16 @@ function mountInterview() {
     const legend = document.createElement('legend');
     legend.textContent = question;
     fieldset.append(legend);
-    options.forEach((option, optionIndex) => {
+    shuffledOptions(options).forEach((option) => {
       const label = document.createElement('label');
       label.className = 'answer-option';
       const radio = document.createElement('input');
       radio.type = 'radio';
       radio.name = name;
-      radio.value = `${2 - optionIndex}|${option}`;
-      radio.required = optionIndex === 0;
+      radio.value = `${option.score}|${option.text}`;
+      radio.required = true;
       const copy = document.createElement('span');
-      copy.textContent = option;
+      copy.textContent = option.text;
       label.append(radio, copy);
       fieldset.append(label);
     });
