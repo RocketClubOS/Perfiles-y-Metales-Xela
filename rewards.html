@@ -315,7 +315,7 @@
 
         function formatCurrency(value) {
             const amount = Number(value || 0);
-            return `Q${amount.toFixed(2)}`;
+            return `Q${amount.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 4, useGrouping: false})}`;
         }
 
         async function parseJsonResponse(response) {
