@@ -109,6 +109,7 @@
         show(step2);
         save(request("PICKUP", [])).then(function () {
             saved.textContent = "Listo: guardamos tus datos.";
+            if (window.fbq) { window.fbq("track", "Lead"); }  // Pixel de Meta: sin ningun dato de la persona
         }).catch(function (error) {
             saved.textContent = reason(error)
                 + "No pudimos guardar tus datos todavía. Al presionar Cotizar se vuelven a enviar.";
