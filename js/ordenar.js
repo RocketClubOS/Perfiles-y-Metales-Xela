@@ -1,44 +1,41 @@
 (function () {
     var PHONE = "50248649231";
     var SHIPPABLE = "Puerta estampada";
-    var CART_KEY = "xela_carrito";
     var API = ["localhost", "127.0.0.1"].indexOf(window.location.hostname) >= 0
         ? "http://127.0.0.1:5000"
         : "https://perfiles-y-metales-xela-backend.onrender.com";
 
     var form = document.getElementById("order-form");
-    var list = document.getElementById("cart-list");
-    var empty = document.getElementById("cart-empty");
-    var jump = document.getElementById("cart-jump");
+    var step1 = document.getElementById("o-step1");
+    var step2 = document.getElementById("o-step2");
+    var done = document.getElementById("o-done");
+    var error1 = document.getElementById("o-error1");
+    var error2 = document.getElementById("o-error2");
     var ship = document.getElementById("o-ship");
-    var addressField = document.getElementById("o-address-field");
-    var address = document.getElementById("o-address");
-    var place = document.getElementById("o-place");
-    var town = document.getElementById("o-town");
-    var department = document.getElementById("o-department");
-    var errorBox = document.getElementById("o-error");
     var status = document.getElementById("o-status");
+    var doneTitle = document.getElementById("o-done-title");
     var whatsapp = document.getElementById("o-whatsapp");
     var send = document.getElementById("o-send");
+    var saved = document.getElementById("o-saved");
 
-    var cart = loadCart();
-    // Reused while the same order is being retried, so it is not saved twice.
+    // The same number for saving the data and asking for the quote: one record.
     var requestId = "";
 
-    function loadCart() {
-        try {
-            var saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-            return Array.isArray(saved) ? saved.filter(function (item) {
-                return item && typeof item.producto === "string";
-            }).slice(0, 30) : [];
-        } catch (error) {
-            return [];
-        }
+    // Wakes the server while the person types, so their data is saved fast.
+    fetch(API + "/health", {mode: "no-cors"}).catch(function () {});
+
+    function value(id) {
+        return document.getElementById(id).value.trim();
     }
 
-    function saveCart() {
-        requestId = "";
-        try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) { /* private mode */ }
+    function phoneDigits() {
+        return value("o-phone").replace(/\D/g, "");
+    }
+
+    function selected() {
+        return Array.prototype.map.call(
+            form.querySelectorAll("input[name=producto]:checked"),
+            function (box) { return box.value; });
     }
 
     function newRequestId() {
@@ -49,156 +46,46 @@
         }).join("");
     }
 
-    function syncDelivery() {
-        var allowed = cart.length > 0 && cart.every(function (item) { return item.producto === SHIPPABLE; });
-        ship.disabled = !allowed;
-        if (!allowed && ship.checked) { form.elements.entrega.value = "PICKUP"; }
-        addressField.hidden = !ship.checked;
-        address.required = ship.checked;
-        place.hidden = !ship.checked;
-        town.required = ship.checked;
-        department.required = ship.checked;
+    function showError(box, text) {
+        box.textContent = text;
+        box.hidden = false;
     }
 
-    function field(labelText, input) {
-        var label = document.createElement("label");
-        label.className = "quote-field";
-        label.append(labelText, input);
-        return label;
+    function show(step) {
+        step1.hidden = step !== step1;
+        step2.hidden = step !== step2;
+        step.scrollIntoView({block: "start"});
     }
 
-    function cartRow(item, index) {
-        var row = document.createElement("li");
-        row.className = "cart-row";
-
-        var name = document.createElement("strong");
-        name.textContent = item.producto;
-
-        var detail = document.createElement("input");
-        detail.type = "text";
-        detail.maxLength = 120;
-        detail.value = item.detalle || "";
-        detail.placeholder = item.producto === SHIPPABLE ? "Ej. medida, diseño, color" : "Ej. medida, calibre, color";
-        detail.addEventListener("input", function () { item.detalle = detail.value; saveCart(); });
-
-        var quantity = document.createElement("input");
-        quantity.type = "number";
-        quantity.min = "1";
-        quantity.max = "999";
-        quantity.step = "1";
-        quantity.required = true;
-        quantity.value = item.cantidad;
-        quantity.addEventListener("input", function () {
-            item.cantidad = parseInt(quantity.value, 10) || 0;
-            saveCart();
-            syncCount();
-        });
-
-        var remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "quote-remove";
-        remove.textContent = "Quitar";
-        remove.setAttribute("aria-label", "Quitar " + item.producto);
-        remove.addEventListener("click", function () {
-            cart.splice(index, 1);
-            saveCart();
-            render();
-        });
-
-        row.append(name, field("Detalle", detail), field("Cantidad", quantity), remove);
-        return row;
-    }
-
-    function syncCount() {
-        var units = cart.reduce(function (sum, item) { return sum + (item.cantidad || 0); }, 0);
-        jump.textContent = "Ver carrito (" + units + ")";
-        jump.hidden = !cart.length;
-    }
-
-    function render() {
-        list.replaceChildren.apply(list, cart.map(cartRow));
-        empty.hidden = cart.length > 0;
-        syncCount();
-        syncDelivery();
-    }
-
-    function add(product) {
-        status.textContent = "";
-        whatsapp.hidden = true;
-        errorBox.hidden = true;
-        var existing = cart.filter(function (item) { return item.producto === product && !item.detalle; })[0];
-        if (existing) {
-            existing.cantidad = Math.min((existing.cantidad || 0) + 1, 999);
-        } else if (cart.length < 30) {
-            cart.push({producto: product, detalle: "", cantidad: 1});
+    function profileComplete() {
+        var fields = step1.querySelectorAll("input, select");
+        for (var i = 0; i < fields.length; i++) {
+            if (!fields[i].reportValidity()) { return false; }
         }
-        saveCart();
-        render();
+        if (phoneDigits().length < 8) {
+            showError(error1, "Escribí un teléfono de al menos 8 dígitos.");
+            return false;
+        }
+        return true;
     }
 
-    function showError(text) {
-        errorBox.textContent = text;
-        errorBox.hidden = false;
-    }
-
-    function message(order, number) {
-        var lines = ["Hola, quiero cotizar mi pedido " + number + ":"];
-        order.items.forEach(function (item, index) {
-            var detail = item.detalle ? " - " + item.detalle : "";
-            lines.push((index + 1) + ". " + item.cantidad + " x " + item.producto + detail);
-        });
-        lines.push("Nombre: " + order.cliente_nombre);
-        lines.push("Teléfono: " + order.cliente_telefono);
-        lines.push(order.tipo_entrega === "DELIVERY"
-            ? "Envío por Guatex a: " + [order.direccion_entrega, order.municipio, order.departamento].join(", ")
-            : "Paso a recogerlo al local.");
-        if (order.notas) { lines.push("Notas: " + order.notas); }
-        return lines.join("\n");
-    }
-
-    document.getElementById("shop-grid").addEventListener("click", function (event) {
-        var button = event.target.closest("button[data-product]");
-        if (!button) { return; }
-        add(button.dataset.product);
-        button.textContent = "Agregado ✓";
-        window.setTimeout(function () { button.textContent = "Agregar"; }, 1200);
-    });
-
-    form.addEventListener("change", function () { syncDelivery(); });
-    form.addEventListener("input", function () { requestId = ""; errorBox.hidden = true; });
-
-    form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var phone = document.getElementById("o-phone").value.replace(/\D/g, "");
-        if (!cart.length) { showError("Agregá al menos un producto."); return; }
-        if (phone.length < 8) { showError("Escribí un teléfono de al menos 8 dígitos."); return; }
-
+    function request(delivery, products) {
         requestId = requestId || newRequestId();
-        var order = {
+        return {
             solicitud_id: requestId,
-            cliente_nombre: document.getElementById("o-name").value.trim(),
-            cliente_telefono: phone,
-            tipo_entrega: ship.checked ? "DELIVERY" : "PICKUP",
-            direccion_entrega: ship.checked ? address.value.trim() : "",
-            municipio: ship.checked ? town.value.trim() : "",
-            departamento: ship.checked ? department.value : "",
-            notas: document.getElementById("o-notes").value.trim(),
-            items: cart.map(function (item) {
-                return {producto: item.producto, detalle: (item.detalle || "").trim(), cantidad: item.cantidad};
-            })
+            cliente_nombre: value("o-name"),
+            cliente_telefono: phoneDigits(),
+            tipo_entrega: delivery,
+            direccion_entrega: value("o-address"),
+            municipio: value("o-town"),
+            departamento: value("o-department"),
+            items: products.map(function (name) { return {producto: name}; })
         };
-        var number = "WEB-" + requestId.slice(0, 6).toUpperCase();
-        var link = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message(order, number));
+    }
 
-        // Both at once: WhatsApp needs the click, and keepalive lets the
-        // request finish even if the phone jumps to the WhatsApp app.
-        window.open(link, "_blank", "noopener");
-        whatsapp.href = link;
-        whatsapp.hidden = false;
-        send.disabled = true;
-        status.textContent = "Registrando tu pedido…";
-
-        fetch(API + "/api/web/orders", {
+    function save(order) {
+        // keepalive lets the request finish even if the phone leaves the page.
+        return fetch(API + "/api/web/orders", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(order),
@@ -206,21 +93,93 @@
         }).then(function (response) {
             return response.json().then(function (data) {
                 if (!response.ok || !data.ok) { throw new Error(data.message || ""); }
-                cart = [];
-                saveCart();
-                render();
-                form.reset();
-                syncDelivery();
-                status.textContent = "Listo: tu pedido " + data.numero
-                    + " quedó registrado. Mandá también el mensaje de WhatsApp.";
+                return data;
             });
+        });
+    }
+
+    function reason(error) {
+        return error.message && error.name === "Error" ? error.message + " " : "";
+    }
+
+    // "Guardar": the store receives the contact right away, products or not.
+    function next() {
+        if (!profileComplete()) { return; }
+        saved.textContent = "Guardando tus datos…";
+        show(step2);
+        save(request("PICKUP", [])).then(function () {
+            saved.textContent = "Listo: guardamos tus datos.";
         }).catch(function (error) {
-            status.textContent = (error.message && error.name === "Error" ? error.message + " " : "")
-                + "No pudimos registrarlo en la tienda. Mandanos el mensaje por WhatsApp para atenderte.";
+            saved.textContent = reason(error)
+                + "No pudimos guardar tus datos todavía. Al presionar Cotizar se vuelven a enviar.";
+        });
+    }
+
+    function syncDelivery() {
+        var products = selected();
+        var allowed = products.length === 1 && products[0] === SHIPPABLE;
+        ship.disabled = !allowed;
+        if (!allowed) { ship.checked = false; }
+    }
+
+    function message(order, number) {
+        return [
+            "Hola, quiero cotizar (" + number + ").",
+            "Nombre: " + order.cliente_nombre,
+            "Teléfono: " + order.cliente_telefono,
+            "Dirección: " + [order.direccion_entrega, order.municipio, order.departamento].join(", "),
+            "Me interesa: " + order.items.map(function (item) { return item.producto; }).join(", "),
+            order.tipo_entrega === "DELIVERY" ? "Entrega: envío por Guatex" : "Entrega: paso a recoger a la tienda"
+        ].join("\n");
+    }
+
+    document.getElementById("o-next").addEventListener("click", next);
+    document.getElementById("o-back").addEventListener("click", function () { show(step1); });
+    form.addEventListener("change", syncDelivery);
+    form.addEventListener("input", function (event) {
+        // Another phone number is another person: it gets its own record.
+        if (event.target.id === "o-phone") { requestId = ""; }
+        error1.hidden = true;
+        error2.hidden = true;
+    });
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        // Pressing Enter on the first step only moves forward.
+        if (step2.hidden) { next(); return; }
+        var products = selected();
+        var delivery = form.elements.entrega.value;
+        if (!products.length) { showError(error2, "Marcá al menos un producto."); return; }
+        if (!delivery) { showError(error2, "Elegí si lo recogés o querés envío."); return; }
+
+        var order = request(delivery, products);
+        var number = "WEB-" + requestId.slice(0, 6).toUpperCase();
+        var link = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message(order, number));
+
+        // Both at once: WhatsApp needs the click, and keepalive lets the
+        // request finish even if the phone jumps to the WhatsApp app.
+        window.open(link, "_blank", "noopener");
+        whatsapp.href = link;
+        send.disabled = true;
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView({block: "start"});
+        doneTitle.textContent = "Enviando tu solicitud…";
+        status.textContent = "";
+
+        save(order).then(function (data) {
+            doneTitle.textContent = "¡Gracias! Recibimos tu solicitud";
+            status.textContent = "Nuestro equipo de ventas y asesoría se pondrá en contacto con vos en breve. "
+                + "Tu número es " + data.numero + ".";
+        }).catch(function (error) {
+            form.hidden = false;
+            doneTitle.textContent = "No pudimos registrar tu solicitud";
+            status.textContent = reason(error)
+                + "Mandanos el mensaje por WhatsApp para atenderte.";
         }).then(function () {
             send.disabled = false;
         });
     });
 
-    render();
+    syncDelivery();
 })();
