@@ -97,7 +97,7 @@ if (saldoForm) {
         const telefono = String(formData.get("telefono") || "").trim();
 
         try {
-            setMessage(saldoResult, "Consultando saldo...");
+            setMessage(saldoResult, "Consultando recompensas...");
 
             const data = await parseJsonResponse(await fetch(
                 `${API_BASE_URL}/api/saldo/${encodeURIComponent(telefono)}`
@@ -105,10 +105,10 @@ if (saldoForm) {
 
             setMessage(
                 saldoResult,
-                `${data.nombre || "Cliente"} - Saldo disponible: ${formatCurrency(data.saldo)}`
+                `${data.nombre || "Cliente"} - Recompensas disponibles: ${formatCurrency(data.saldo)}`
             );
         } catch (error) {
-            setMessage(saldoResult, error.message || "No se pudo consultar el saldo.", true);
+            setMessage(saldoResult, error.message || "No se pudo consultar tus recompensas.", true);
         }
     });
 }
