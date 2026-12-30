@@ -115,18 +115,30 @@
     const surveyForm = document.querySelector("#surveyForm");
     const thanksMessage = document.querySelector("#thanks");
     const surveyEndpoint = "https://perfiles-y-metales-xela-backend.onrender.com/api/encuesta";
+    const submitButton = surveyForm?.querySelector('button[type="submit"]');
+    let surveyId = "";
+    let sending = false;
+
+    function newSurveyId() {
+        const bytes = crypto.getRandomValues(new Uint8Array(16));
+        return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
 
     if (surveyForm) {
         surveyForm.addEventListener("submit", async (event) => {
             event.preventDefault();
+            if (sending) return;
 
             if (!surveyForm.checkValidity()) {
                 surveyForm.reportValidity();
                 return;
             }
 
+            // El mismo número en cada reintento: el servidor guarda la encuesta una sola vez.
+            surveyId = surveyId || newSurveyId();
             const formData = new FormData(surveyForm);
             const payload = {
+                encuesta_id: surveyId,
                 nombre: formData.get("nombre") || "",
                 email: formData.get("email") || "",
                 producto: formData.get("producto") || "",
@@ -136,6 +148,10 @@
                 recomienda: formData.get("recomienda") || "",
                 comentarios: formData.get("comentarios") || "",
             };
+
+            sending = true;
+            submitButton.disabled = true;
+            submitButton.textContent = "Enviando…";
 
             try {
                 const response = await fetch(surveyEndpoint, {
@@ -152,13 +168,21 @@
                     throw new Error(result.error || "No se pudo enviar la encuesta.");
                 }
 
+                // Ya enviada: solo queda el agradecimiento hasta que se recargue la página.
                 surveyForm.reset();
+                surveyForm.style.display = "none";
+                document.body.style.minHeight = "calc(100vh - 60px)";
 
                 if (thanksMessage) {
                     thanksMessage.style.display = "block";
+                    window.scrollTo(0, 0);
                 }
             } catch (error) {
                 alert(error.message || "No se pudo enviar la encuesta.");
+            } finally {
+                sending = false;
+                submitButton.disabled = false;
+                submitButton.textContent = "Enviar encuesta";
             }
         });
     }
