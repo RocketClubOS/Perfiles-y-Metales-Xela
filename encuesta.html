@@ -168,11 +168,14 @@
                     throw new Error(result.error || "No se pudo enviar la encuesta.");
                 }
 
+                // Ya enviada: solo queda el agradecimiento hasta que se recargue la página.
                 surveyForm.reset();
-                surveyId = "";
+                surveyForm.style.display = "none";
+                document.body.style.minHeight = "calc(100vh - 60px)";
 
                 if (thanksMessage) {
                     thanksMessage.style.display = "block";
+                    window.scrollTo(0, 0);
                 }
             } catch (error) {
                 alert(error.message || "No se pudo enviar la encuesta.");
